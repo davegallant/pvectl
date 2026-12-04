@@ -21,12 +21,12 @@
 
       pvectl =
         pkgs:
-        pkgs.buildGo125Module {
+        pkgs.buildGoModule {
           name = "pvectl";
           src = ./.;
           subPackages = [ "cmd/pvectl" ];
           vendorHash = "sha256-F5RgDmFwI4D1H1UbEg2i7WT+U/Cf2BwJer0bX6Dn9vc=";
-          nativeBuildInputs = pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.makeWrapper ];
+          nativeBuildInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.makeWrapper ];
           env.CGO_ENABLED = 0;
           doCheck = false;
           ldflags = [
@@ -58,7 +58,7 @@
           default = pkgs.mkShell {
             name = "pvectl-dev";
             packages = with pkgs; [
-              go_1_25
+              go
               gopls
               gotools
               golangci-lint
